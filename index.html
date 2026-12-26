@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>outfit-fasition</title>
+<meta name="claude:search" content="outfit-fasition is a Bengali online T-shirt shop demo. Visitors browse combo packs, pick sizes, use a cart and prepare a WhatsApp order. Mobile-first e-commerce storefront.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap">
+<style>
+:root{--g:#057a68;--r:#e11d2a;--y:#ffd400}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:#fff;color:#1c1c1c;line-height:1.55;padding-bottom:72px}
+.wrap{max-width:960px;margin:auto;padding:0 14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #ddd;border-radius:6px}
+svg{display:block;width:100%}
+h2{text-align:center;margin:26px 0 12px;font-weight:500}
+.btn{padding:12px;font-weight:700;border:0;width:100%;text-align:center}
+.green{background:var(--g);color:#fff}.black{background:#000;color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;background:#fff;box-shadow:0 2px 8px #0001;z-index:5}
+header .wrap:first-child{display:flex;justify-content:space-between;align-items:center;height:64px}
+header button{border:0;font-size:28px;width:44px}
+.logo{font-weight:700;font-style:italic;font-size:25px;line-height:1;text-align:center;text-shadow:0 0 6px #9f8}
+#search{display:none;width:100%;padding:10px;margin-bottom:8px;border:1px solid #ccc;border-radius:6px}
+</style>
+<div class="top">ক্যাশ অন ডেলিভারি • সারাদেশে হোম ডেলিভারি • <span class="ph"></span></div>
+<header><div class="wrap"><button onclick="open_('menu')" aria-label="মেনু"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">outfit <br>fasition</div><button onclick="toggleSearch()" aria-label="খুঁজুন"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button></div><div class="wrap"><input id="search" placeholder="পণ্য খুঁজুন..." oninput="grid(this.value)"></div></header>
+
+<style>
+.product{display:grid;gap:18px;margin-top:14px}
+@media(min-width:760px){.product{grid-template-columns:1fr 1fr}}
+.hero{position:relative;border-radius:8px;overflow:hidden;background:#dfe7ea;display:grid;grid-template-columns:1fr 1fr;align-self:start}
+.banner{background:var(--y);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:700;font-size:clamp(17px,5vw,26px);line-height:1.3;padding:6px}
+.banner b{color:var(--r);font-size:1.7em}
+h1{font-size:22px;font-weight:500;line-height:1.35}
+.price{font-size:28px;font-weight:700;margin:8px 0}.price s,.card s{color:var(--r);font-size:.65em;font-weight:400;margin-left:8px}
+.sizes{display:flex;gap:10px;margin:6px 0 14px}.sizes button{min-width:52px;padding:8px}.sizes button.on{background:#000;color:#fff}
+.row{display:flex;gap:8px;margin-bottom:10px}.qty{display:flex;border:1px solid #ddd;border-radius:6px}.qty button{border:0;width:38px}.qty span{width:34px;align-self:center;text-align:center}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.contact a{color:inherit;text-decoration:none;box-shadow:0 1px 8px #0002;border-radius:8px;padding:10px;font-size:15px}
+.box{border:2px dotted #222;padding:12px 16px;margin-bottom:14px}.box ul{list-style:none}
+</style>
+<main class="wrap">
+<section class="product">
+<div class="hero" id="hero"></div>
+<div>
+<h1>৩ পিস কম্বো হাফ স্লিভ ড্রপ শোল্ডার টি-শার্ট</h1>
+<div class="price">৳790<s>৳1200</s></div>
+<p>সাইজ বাছাই করুন:</p>
+<div class="sizes" id="sizes"></div>
+<div class="row"><div class="qty"><button onclick="qty(-1)">−</button><span id="q">1</span><button onclick="qty(1)">+</button></div><button class="btn green" onclick="add(0)">কার্টে যোগ করুন</button><button id="wish" style="padding:0 14px;font-size:22px" onclick="this.textContent=this.textContent=='♡'?'❤️':'♡'">♡</button></div>
+<button class="btn black" onclick="add(0)&&open_('cart')">অর্ডার করুন ✓</button>
+<div class="contact"><a id="call">📞 কল করুন<br><b></b></a><a id="wa" target="_blank" rel="noopener">💬 মেসেজ করুন<br><b></b></a></div>
+<div class="box"><ul><li>✓ সারাদেশে হোম ডেলিভারি</li><li>👍 মানসম্মত পণ্য</li><li>🤝 ক্যাশ অন ডেলিভারি</li><li>🚚 ঢাকার ভিতরে ৳70</li><li>🚚 ঢাকার বাইরে ৳130</li></ul></div>
+<div class="box">পণ্য নিয়ে প্রশ্ন আছে? কল করুন<br>📞 <b class="ph"></b></div>
+</div>
+</section>
+
+<style>
+.tabs{display:flex;background:#ddd;margin-top:10px}.tabs button{flex:1;border:0;background:none;border-radius:0;padding:12px 4px}.tabs button.on{background:#000;color:#fff}
+.tab{padding:14px 4px;display:none}.tab.on{display:block}.tab ul{padding-left:20px}
+</style>
+<div class="tabs"><button class="on" onclick="tab(0,this)">বিবরণ</button><button onclick="tab(1,this)">ডেলিভারি</button><button onclick="tab(2,this)">রিভিউ</button></div>
+<div class="tab on"><p>প্রতিদিন পরার জন্য আরামদায়ক, হালকা ও সহজে ধোয়া যায় এমন টি-শার্ট।</p><ul><li>ফেব্রিক: পলিয়েস্টার (সিনথেটিক), ১৮০+ GSM (নমুনা তথ্য)</li><li>M: বুক ৩৮", লম্বা ২৭"</li><li>L: বুক ৪০", লম্বা ২৮"</li><li>XL: বুক ৪২", লম্বা ২৯"</li><li>XXL: বুক ৪৪", লম্বা ৩০"</li></ul></div>
+<div class="tab">অগ্রিম টাকা লাগবে না, পণ্য হাতে পেয়ে মূল্য দিন। পছন্দ না হলে শুধু ডেলিভারি চার্জ দিয়ে ফেরত দিতে পারবেন।</div>
+<div class="tab">এখনো কোনো রিভিউ নেই।</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{border:1px solid #eee;text-align:center;padding:6px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.card .off{position:absolute;background:#000;color:#fff;padding:1px 7px;font-size:13px;left:6px;top:6px}
+.pics{display:flex;background:#eef1f5;padding:24px 4px 8px}.card p{font-size:14px}.card .btn{padding:8px}
+</style>
+<h2>আরও পণ্য</h2>
+<div class="grid" id="grid"></div>
+</main>
+
+<style>
+footer{background:#000;color:#fff;margin-top:30px;padding:26px 0;text-align:center}
+footer button{background:none;border:0;color:#fff;padding:6px 10px}
+.pay{margin:14px;font-size:14px;color:#bbb}
+nav{padding-bottom:env(safe-area-inset-bottom,0px);position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -2px 8px #0001;display:flex;z-index:6}
+nav button{flex:1;border:0;padding:6px 0 8px;font-size:13px;line-height:1.3}nav i{display:block;font-style:normal;font-size:21px}
+#count{background:#000;color:#fff;border-radius:9px;padding:0 6px;font-size:12px}
+.modal{position:fixed;inset:0;background:#0008;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px}
+.sheet input,.sheet textarea,.sheet select{width:100%;padding:10px;margin:4px 0;border:1px solid #ccc;border-radius:6px}
+.sheet.list button{display:block;width:100%;text-align:left;padding:10px;margin:6px 0}
+.line{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:6px 0}
+</style>
+<footer><div class="wrap"><div class="logo" style="text-shadow:none">outfit-fasition</div><p>স্টাইলিশ ও আরামদায়ক পোশাকের অনলাইন দোকান। সারা বাংলাদেশে ডেলিভারি।</p>
+<p><button onclick="info('about')">আমাদের সম্পর্কে</button><button onclick="info('delivery')">ডেলিভারি নীতি</button><button onclick="info('return')">রিটার্ন নীতি</button><button onclick="info('privacy')">প্রাইভেসি নীতি</button></p>
+<p id="finfo" style="margin:8px 0;white-space:pre-line"></p>
+<p class="pay">ক্যাশ অন ডেলিভারি</p><small>© <span id="yr"></span> outfit-fasition</small></div></footer>
+
+<nav><button onclick="scrollTo({top:0,behavior:'smooth'})"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>হোম</button><button onclick="open_('menu')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>ক্যাটাগরি</button><button onclick="open_('cart')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01"/></svg>কার্ট <span id="count">0</span></button><button onclick="info('contact')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>কল</button></nav>
+
+<div class="modal" id="menu"><div class="sheet list"><h3>ক্যাটাগরি</h3><button onclick="cat('')">সব পণ্য</button><button onclick="cat('হাফ')">হাফ স্লিভ</button><button onclick="cat('ফুল')">ফুল স্লিভ</button><button onclick="open_('settings')">⚙️ সেটিংস</button><button onclick="close_()">বন্ধ করুন</button></div></div>
+<div class="modal" id="settings"><div class="sheet list"><h3>সেটিংস</h3><button onclick="open_('login')">🔒 অ্যাডমিন প্যানেল</button><button onclick="close_()">বন্ধ করুন</button></div></div>
+<div class="modal" id="login"><div class="sheet"><h3>অ্যাডমিন লগইন</h3><div><input id="pw" type="password" required placeholder="পাসওয়ার্ড" onkeydown="if(event.key=='Enter')login()"><p id="err" style="color:var(--r)"></p><button type="button" class="btn green" onclick="login()">প্রবেশ করুন</button></div><button class="btn" onclick="close_()">বন্ধ করুন</button></div></div>
+<div class="modal" id="admin"><div class="sheet" id="af"></div></div>
+<div class="modal" id="info"><div class="sheet"><h3 id="it"></h3><p id="ib" style="margin:10px 0"></p><button class="btn black" onclick="close_()">ঠিক আছে</button></div></div>
+<div class="modal" id="cart"><div class="sheet"><h3>আপনার কার্ট</h3><div id="lines"></div>
+<div id="order"><input id="n" required placeholder="আপনার নাম"><input id="p" required type="tel" pattern="01[0-9]{9}" placeholder="মোবাইল নম্বর (01XXXXXXXXX)"><textarea id="a" required placeholder="পূর্ণ ঠিকানা"></textarea>
+<select id="area" onchange="cart_()"><option value="70">ঢাকার ভিতরে (৳70)</option><option value="130">ঢাকার বাইরে (৳130)</option></select>
+<p id="total" style="font-weight:700;margin:8px 0"></p><button type="button" class="btn green" id="send">WhatsApp-এ অর্ডার পাঠান</button></div>
+<div id="ready"></div><button class="btn" onclick="close_()">বন্ধ করুন</button></div></div>
+
+<style>
+.top{background:#111;color:#fff;text-align:center;font-size:13px;padding:5px 10px}
+header{border-bottom:1px solid #eee;box-shadow:0 2px 10px #0000000d}
+header .wrap:first-child{height:58px}header button{display:flex;justify-content:center;align-items:center;height:44px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo{font-style:normal;text-shadow:none!important;letter-spacing:.3px;font-size:21px}header .logo br{display:none}header .logo{white-space:nowrap}
+.tabs{background:none;border-bottom:1px solid #e5e5e5}.tabs button{font-weight:500;color:#666;border-bottom:3px solid transparent}.tabs button.on{background:none;color:var(--g);border-bottom-color:var(--g)}
+nav{border-top:1px solid #eee;padding-bottom:env(safe-area-inset-bottom,0px)}nav button{color:#555;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;position:relative;border-radius:0}nav button:active{color:var(--g)}
+#count{position:absolute;top:3px;left:calc(50% + 6px);background:var(--r)}
+#admin{align-items:stretch}#admin .sheet{max-width:640px;max-height:none;height:100%;border-radius:0;background:#f5f6f7;padding:0 14px 24px}
+.abar{position:sticky;top:0;background:#111;color:#fff;margin:0 -14px 12px;padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:2}.abar b{flex:1}.abar button{border:0;padding:8px 14px;border-radius:6px}.abar .green{background:var(--g);color:#fff}
+#af h4{margin:16px 0 6px}#af label{display:block;font-size:14px;color:#555;margin-bottom:6px}#af details{background:#fff;border:1px solid #e3e3e3;border-radius:8px;padding:4px 12px;margin-bottom:8px}#af summary{cursor:pointer;font-weight:500}#amsg{font-weight:700;color:var(--g);margin:6px 0}
+.abar button:not(.green){background:#333;color:#fff}
+</style>
+<style>
+body{background:#f7f8f9}header,.sheet,nav{background:#fff}
+.btn{border-radius:10px}.btn:active,.sizes button:active{transform:scale(.98)}
+.hero{border-radius:14px;box-shadow:0 4px 18px #00000012}
+h1{font-weight:700;font-size:21px}.price{color:var(--g)}
+.sizes button{border-radius:10px;font-weight:500}.sizes button.on{background:var(--g);border-color:var(--g)}
+.qty,#wish{border-radius:10px}.black{background:#151515}
+.contact a,.box{background:#fff;border:1px solid #e8e8e8;border-radius:12px;box-shadow:none}
+.box li{padding:3px 0}h2{font-weight:700;font-size:20px}
+.card{background:#fff;border-color:#ececec;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0000000a}
+.pics{border-radius:10px}.card .off{background:var(--r);border-radius:20px}
+.sheet input,.sheet textarea,.sheet select{border-radius:10px;background:#fff}
+footer{background:#151515}
+</style>
+<script id="cfg" type="application/json">{"v":0,"pass":"","phone":"01311949268","wa":"8801311949268","in":70,"out":130,"fabric":"পলিয়েস্টার (সিনথেটিক), ১৮০+ GSM (নমুনা তথ্য)","p":[
+["৩ পিস হাফ স্লিভ ওয়েভ কম্বো",790,1200,["check","wave","crack"],0],
+["৩ পিস হাফ স্লিভ স্ট্রাইপ কম্বো",790,1200,["stripe","stripe2","stripe"],0],
+["৩ পিস হাফ স্লিভ চেক কম্বো",750,1200,["check","check2","check"],0],
+["৩ পিস ফুল স্লিভ স্পোর্টস কম্বো",990,1500,["wave","stripe2","wave"],1],
+["৪ পিস ফুল স্লিভ কম্বো",1050,1400,["crack","stripe","check2"],1],
+["৬ পিস হাফ স্লিভ মিস্ট্রি বক্স",790,1200,["stripe2","wave","crack"],0]]}</script>
+<script>
+const ROOT=document.documentElement.cloneNode(true);ROOT.querySelectorAll('head script').forEach(x=>x.remove());
+const SRC='<!DOCTYPE html>\n'+ROOT.outerHTML;
+const hash=t=>String([...t].reduce((h,c)=>(h*33^c.codePointAt(0))>>>0,5381));
+let C=JSON.parse(document.getElementById('cfg').textContent);
+try{const o=JSON.parse(localStorage.getItem('of-cfg'));if(o&&o.v>C.v)C=o}catch(e){}
+let P=C.p;
+let uid=0;
+function shirt(t,full){const id='c'+uid++,sl=full?'M55 30 10 190l26 8 34-90v102h80V108l34 90 26-8-45-160-35-14Q110 40 90 16Z':'M55 30 12 70l22 36 30-18v122h92V88l30 18 22-36-43-40-28-14Q110 38 83 16Z';
+const c=t.endsWith('2')?'#b3202c':t=='wave'?'#3b8fd4':'#4b5a32';
+let art='';if(t.startsWith('check'))for(let x=0;x<14;x++)for(let y=0;y<10;y++)(x+y)%2&&(art+=`<path fill="${c}" d="M${x*16} ${100+y*14}h16v14h-16z"/>`);
+if(t.startsWith('stripe'))for(let y=110;y<220;y+=24)art+=`<path fill="${c}" d="M0 ${y}h220v11H0z"/>`;
+if(t=='crack')for(let x=-100;x<220;x+=22)art+=`<path stroke="#999" fill="none" d="M${x} 90l40 45-8 30 40 55M${x+90} 90l-35 60 12 25-40 45"/>`;
+if(t=='wave')art=`<path fill="${c}" d="M0 140q35-50 70-5t75-10 75 0v35q-45-30-80 5t-80 0T0 170Z"/><path fill="#1d5f9e" d="M0 175q50-35 90 0t130-10v60H0Z"/>`;
+return `<svg viewBox="0 0 220 220" role="img" aria-label="টি-শার্ট"><clipPath id="${id}"><path d="${sl}"/></clipPath><g clip-path="url(#${id})"><path fill="#151515" d="M0 0h220v220H0z"/><path fill="#f4f4f2" d="M0 112q50-40 100-5t120-20v140H0Z"/>${art}</g></svg>`}
+const $=i=>document.getElementById(i);
+let size='',n=1,items=[];
+try{items=JSON.parse(localStorage.getItem('of-cart'))||[]}catch(e){}
+['M','L','XL','XXL'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{size=s;[...$('sizes').children].forEach(x=>x.classList.toggle('on',x==b))};$('sizes').append(b)});
+function qty(d){n=Math.max(1,n+d);$('q').textContent=n}
+function open_(i){close_();$(i).classList.add('on');if(i=='cart')cart_()}
+function close_(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'))}
+function say(t,b){$('it').textContent=t;$('ib').textContent=b;open_('info')}
+function add(i){if(!size){say('সাইজ বাছাই করুন','উপরে M, L, XL বা XXL বাছাই করুন।');return false}const o=items.find(x=>x.i==i&&x.size==size);o?o.n+=n:items.push({i,size,n});cart_();say('কার্টে যোগ হয়েছে ✓',`${P[i][0]} (${size}) × ${n}`);return true}
+function card(i){const go=()=>{items.find(x=>x.i==i&&x.size==size)?.n||items.push({i,size,n:1});open_('cart')};if(size)return go();say('সাইজ বাছাই করুন','');['M','L','XL','XXL'].forEach(z=>{const b=document.createElement('button');b.textContent=z;b.style.cssText='min-width:56px;padding:8px;margin:4px';b.onclick=()=>{[...$('sizes').children].find(x=>x.textContent==z).click();go()};$('ib').append(b)})}
+function grid(f='',sl){$('grid').innerHTML=P.map((p,i)=>p[0].includes(f.trim())&&(sl===undefined||!!p[4]==sl)?`<div class="card"><span class="off">${Math.round(100-p[1]/p[2]*100)}%</span><div class="pics">${p[5]?`<img src="${p[5]}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover">`:p[3].map(t=>shirt(t,p[4])).join('')}</div><p>${esc(p[0])}</p><div>৳${p[1]} <s>৳${p[2]}</s></div><button class="btn black" onclick="card(${i})">অর্ডার করুন</button></div>`:'').join('')||'<p>কোনো পণ্য পাওয়া যায়নি।</p>'}
+function cart_(){items=items.filter(x=>P[x.i]);try{localStorage.setItem('of-cart',JSON.stringify(items))}catch(e){}
+$('count').textContent=items.reduce((s,x)=>s+x.n,0);$('lines').innerHTML='';$('ready').innerHTML='';
+items.forEach((x,k)=>{const d=document.createElement('div');d.className='line';const s=document.createElement('span');s.textContent=`${P[x.i][0]} (${x.size}) × ${x.n} = ৳${P[x.i][1]*x.n}`;const b=document.createElement('button');b.textContent='✕';b.onclick=()=>{items.splice(k,1);cart_()};d.append(s,b);$('lines').append(d)});
+if(!items.length)$('lines').textContent='কার্ট খালি।';$('order').hidden=!items.length;
+$('total').textContent='সর্বমোট: ৳'+total()}
+const total=()=>items.reduce((s,x)=>s+P[x.i][1]*x.n,0)+ +$('area').value;
+$('p').oninput=e=>e.target.value=e.target.value.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s-]/g,'');
+$('send').onclick=()=>{if(![...$('order').querySelectorAll('input,textarea')].every(x=>x.reportValidity()))return;const msg=`নতুন অর্ডার - outfit-fasition\n${items.map(x=>`${P[x.i][0]} (${x.size}) x${x.n}`).join('\n')}\nমোট: ৳${total()} (ডেলিভারিসহ)\nনাম: ${$('n').value}\nমোবাইল: ${$('p').value}\nঠিকানা: ${$('a').value}`;
+const a=document.createElement('a');a.className='btn black';a.style.display='block';a.target='_blank';a.rel='noopener';a.href=`https://wa.me/${C.wa}?text=${encodeURIComponent(msg)}`;a.textContent='WhatsApp খুলে মেসেজটি Send করুন →';$('ready').replaceChildren(a);a.scrollIntoView()};
+function tab(i,b){document.querySelectorAll('.tab').forEach((t,k)=>t.classList.toggle('on',k==i));[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x==b))}
+function toggleSearch(){const s=$('search');s.style.display=s.style.display=='block'?'none':'block';s.focus()}
+function cat(f){close_();grid('',f?f=='ফুল':undefined);$('grid').scrollIntoView({behavior:'smooth'})}
+const INFO={about:['আমাদের সম্পর্কে','outfit-fasition একটি অনলাইন পোশাকের দোকান।'],delivery:['ডেলিভারি নীতি','ঢাকার ভিতরে ৳70, বাইরে ৳130।'],return:['রিটার্ন নীতি','পছন্দ না হলে ডেলিভারি চার্জ দিয়ে পণ্য ফেরত দিন।'],privacy:['প্রাইভেসি নীতি','আপনার তথ্য শুধু অর্ডার পৌঁছে দিতে ব্যবহার করা হয়।'],contact:['যোগাযোগ','']};
+function info(k){say(...INFO[k])}
+
+const esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+function apply(){P=C.p;const m=P[0];
+$('call').href='tel:'+C.phone;$('wa').href='https://wa.me/'+C.wa;
+document.querySelector('#call b').textContent=C.phone;document.querySelectorAll('.ph').forEach(x=>x.textContent=C.phone);
+document.querySelector('#wa b').textContent=C.wa.replace(/^88/,'');
+document.querySelector('h1').textContent=m[0];
+document.querySelector('.price').innerHTML=`৳${m[1]}<s>৳${m[2]}</s>`;
+$('hero').style.display=m[5]?'block':'grid';
+$('hero').innerHTML=m[5]?`<img src="${m[5]}" alt="" style="width:100%;display:block">`:`<div>${shirt('check')}</div><div class="banner">${esc(m[0])}<br>মাত্র <b>৳${m[1]}</b></div><div>${shirt('wave')}</div><div>${shirt('crack')}</div>`;
+const fee=`ঢাকার ভিতরে ৳${C.in}, বাইরে ৳${C.out}`,li=document.querySelectorAll('.box li');
+li[3].textContent='🚚 ঢাকার ভিতরে ৳'+C.in;li[4].textContent='🚚 ঢাকার বাইরে ৳'+C.out;
+[['in','ভিতরে'],['out','বাইরে']].forEach(([k,t],i)=>{const o=$('area').options[i];o.value=C[k];o.textContent=`ঢাকার ${t} (৳${C[k]})`});
+document.querySelector('.tab li').textContent='ফেব্রিক: '+C.fabric;
+INFO.delivery[1]=fee+'।';$('finfo').textContent=`কল ও WhatsApp: ${C.phone}\nডেলিভারি: ${fee}`;INFO.about[1]=`outfit-fasition একটি অনলাইন পোশাকের দোকান। সারাদেশে ক্যাশ অন ডেলিভারি। যোগাযোগ: ${C.phone}`;INFO.contact[1]=C.phone;grid();cart_()}
+function login(){if(hash($('pw').value.trim())!==(C.pass||hash('admin123'))){$('err').textContent='ভুল পাসওয়ার্ড';return}$('pw').value=$('err').textContent='';panel();open_('admin')}
+let D;
+function panel(){D=JSON.parse(JSON.stringify(C));draw()}
+const field=(label,val,set,type='text')=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.type=type;i.value=val;i.oninput=()=>set(type=='number'?+i.value:i.value.trim());l.append(i);return l};
+const btn=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className='btn '+c;b.style.margin='4px 0';b.onclick=f;return b};
+function draw(openAt){const f=$('af');f.innerHTML='<div class="abar"><button>← ফিরুন</button><b>অ্যাডমিন প্যানেল</b><button class="green">সেভ করুন</button></div><p id="amsg" role="status"></p>';
+const [back,sv]=f.querySelectorAll('.abar button');back.onclick=close_;sv.onclick=save;
+const head=t=>{const h=document.createElement('h4');h.textContent=t;f.append(h)};
+head('দোকানের তথ্য');
+[['কল নম্বর','phone'],['WhatsApp নম্বর (88 সহ)','wa'],['ডেলিভারি চার্জ: ঢাকার ভিতরে','in','number'],['ডেলিভারি চার্জ: ঢাকার বাইরে','out','number'],['ফেব্রিকের তথ্য','fabric']].forEach(([l,k,t])=>f.append(field(l,D[k],v=>D[k]=v,t)));
+head(`পণ্য (${D.p.length}টি)`);
+D.p.forEach((p,i)=>{const d=document.createElement('details'),m=document.createElement('summary');m.textContent=`${i+1}. ${p[0]} — ৳${p[1]}`;m.style.padding='8px 0';d.open=i===openAt;
+const file=field('পণ্যের ছবি'+(p[5]?' (যোগ করা আছে)':''),'',()=>{},'file'),inp=file.querySelector('input');inp.accept='image/*';inp.oninput=null;
+inp.onchange=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);p[5]=c.toDataURL('image/jpeg',.75);say2('ছবি যোগ হয়েছে, এবার সেভ করুন')};im.onerror=()=>say2('এই ছবিটি খোলা যায়নি');im.src=URL.createObjectURL(inp.files[0])};
+const sl=document.createElement('label'),se=document.createElement('select');sl.textContent='হাতা';se.add(new Option('হাফ স্লিভ',0));se.add(new Option('ফুল স্লিভ',1));se.value=p[4]?1:0;se.onchange=()=>p[4]=+se.value;sl.append(se);
+d.append(m,field('নাম',p[0],v=>p[0]=v),field('দাম',p[1],v=>p[1]=v,'number'),field('আগের দাম',p[2],v=>p[2]=v,'number'),sl,file,btn('এই পণ্য মুছুন',()=>{if(D.p.length>1){D.p.splice(i,1);draw()}else say2('অন্তত একটি পণ্য রাখতে হবে')}));f.append(d)});
+f.append(btn('+ নতুন পণ্য',()=>{D.p.push(['নতুন পণ্য',500,700,['stripe','check','wave'],0]);draw(D.p.length-1)}));
+head('নিরাপত্তা ও ব্যাকআপ');
+f.append(field('নতুন পাসওয়ার্ড (না বদলালে খালি রাখুন)','',v=>D.np=v,'password'),btn('আপডেট করা HTML ডাউনলোড',download,'black'))}
+function say2(t){$('amsg').textContent=t;$('af').scrollTop=0}
+function save(){if(D.p.some(p=>!p[0]||!(p[1]>0)||!(p[2]>=p[1]))){say2('নাম ও দাম ঠিকভাবে দিন (আগের দাম কম হবে না)');return false}
+if(D.np){D.pass=hash(D.np);delete D.np}D.v=Date.now();C=JSON.parse(JSON.stringify(D));items=[];apply();
+try{localStorage.setItem('of-cfg',JSON.stringify(C));say2('সেভ হয়েছে ✓')}catch(e){say2('ব্রাউজারে সেভ হয়নি, HTML ডাউনলোড করে রাখুন')}return true}
+async function download(){if(!save())return;const json=JSON.stringify(C).replace(/</g,'\\u003c');
+const out=SRC.replace(/(<script id="cfg" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+const d=window.claude&&await window.claude.use('downloads');
+if(!d){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='outfit-fasition.html';a.click();return}
+try{await d.save({filename:'outfit-fasition.html',data:out})}catch(e){say2('ডাউনলোড হয়নি, আবার চেষ্টা করুন')}}
+apply();
+$('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
