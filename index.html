@@ -153,7 +153,7 @@ footer{background:#151515}
 const hash=t=>String([...t].reduce((h,c)=>(h*33^c.codePointAt(0))>>>0,5381));
 let C=JSON.parse(document.getElementById('cfg').textContent);
 const firebaseConfig={apiKey:"AIzaSyB2rg-0va1zHeTPuYwliWEbcFV8isktNvM",authDomain:"outfit-fashion.firebaseapp.com",databaseURL:"https://outfit-fashion-default-rtdb.firebaseio.com",projectId:"outfit-fashion",storageBucket:"outfit-fashion.firebasestorage.app",messagingSenderId:"23714043032",appId:"1:23714043032:web:ec4281148df20801cf2ced"};
-let auth,db;
+let auth,db,dbErr='';
 if(window.firebase){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.database()}
 let P=C.p;
 let uid=0;
@@ -205,8 +205,8 @@ li[3].textContent='🚚 ঢাকার ভিতরে ৳'+C.in;li[4].textCont
 document.querySelector('.tab li').textContent='ফেব্রিক: '+C.fabric;
 INFO.delivery[1]=fee+'।';$('finfo').textContent=`কল ও WhatsApp: ${C.phone}\nডেলিভারি: ${fee}`;INFO.about[1]=`outfit-fasition একটি অনলাইন পোশাকের দোকান। সারাদেশে ক্যাশ অন ডেলিভারি। যোগাযোগ: ${C.phone}`;INFO.contact[1]=C.phone;grid();cart_()}
 async function login(){const E=$('err');if(!auth){E.textContent='ইন্টারনেট সংযোগ পরীক্ষা করুন';return}
-try{await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value)}catch(e){E.textContent='লগইন হয়নি: '+e.code;return}
-$('pw').value=E.textContent='';panel();open_('admin')}
+try{await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value)}catch(e){const M={'auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','auth/operation-not-allowed':'Firebase-এ Email/Password চালু করুন','auth/network-request-failed':'ইন্টারনেট সংযোগ নেই','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পরে দিন'};E.textContent=(M[e.code]||'লগইন হয়নি')+' ('+e.code+')';return}
+$('pw').value=E.textContent='';panel();open_('admin');say2(`আপনার UID: ${auth.currentUser.uid}${dbErr?' | ডাটাবেস পড়া যাচ্ছে না: '+dbErr:''}`)}
 let D;
 function panel(){D=JSON.parse(JSON.stringify(C));draw()}
 const field=(label,val,set,type='text')=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.type=type;i.value=val;i.oninput=()=>set(type=='number'?+i.value:i.value.trim());l.append(i);return l};
@@ -227,10 +227,11 @@ f.append(btn('+ নতুন পণ্য',()=>{D.p.push(['নতুন পণ�
 function say2(t){$('amsg').textContent=t;$('af').scrollTop=0}
 async function save(){if(D.p.some(p=>!p[0]||!(p[1]>0)||!(p[2]>=p[1]))){say2('নাম ও দাম ঠিকভাবে দিন (আগের দাম কম হবে না)');return}
 const data=JSON.parse(JSON.stringify(D));delete data.pass;delete data.v;say2('সেভ হচ্ছে…');
-try{await db.ref('shop').set(data);say2('সেভ হয়েছে ✓ সবাই এখন দেখতে পাবে')}catch(e){say2('সেভ হয়নি: ডাটাবেস Rules পরীক্ষা করুন')}}
+try{await Promise.race([db.ref('shop').set(data),new Promise((_,no)=>setTimeout(()=>no({code:'timeout'}),12000))]);say2('সেভ হয়েছে ✓ সবাই এখন দেখতে পাবে')}
+catch(e){say2(e.code=='timeout'?'ডাটাবেসে পৌঁছানো যাচ্ছে না। Realtime Database তৈরি আছে কি না ও databaseURL মিলিয়ে দেখুন':`সেভ হয়নি (${e.code||e.message})। Rules-এ এই UID বসিয়ে Publish করুন: ${auth.currentUser.uid}`)}}
 apply();
 $('yr').textContent=new Date().getFullYear();
-if(db)db.ref('shop').on('value',x=>{const d=x.val();if(d&&d.p){C=d;apply()}});
+if(db)db.ref('shop').on('value',x=>{const d=x.val();dbErr='';if(d&&d.p){C=d;apply()}},e=>dbErr=e.code||e.message);
 </script>
 </body>
 </html>
