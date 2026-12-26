@@ -213,6 +213,11 @@ let umode='new';
 function setMode(m){umode=m;$('ugo').textContent=m=='new'?'অ্যাকাউন্ট খুলুন':'লগইন করুন';$('usw').textContent=m=='new'?'আগে অ্যাকাউন্ট খোলা আছে? লগইন করুন':'অ্যাকাউন্ট নেই? নতুন খুলুন';$('umsg').textContent=''}
 const PD='@phone.example.com';
 function loginId(v){v=v.trim().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));const n=v.replace(/[\s-]/g,'').match(/^(?:\+?88)?(01\d{9})$/);return n?n[1]+PD:v}
+function accBox(f){const d=document.createElement('details'),m=document.createElement('summary');m.textContent='🔑 অ্যাডমিন ইমেইল ও পাসওয়ার্ড বদলান';m.style.padding='8px 0';let em='',pw='';
+const msg=document.createElement('p');
+d.append(m,field('নতুন ইমেইল (না বদলালে খালি রাখুন)','',v=>em=v,'email'),field('নতুন পাসওয়ার্ড (না বদলালে খালি রাখুন)','',v=>pw=v,'password'),btn('বদলান',async()=>{const u=auth.currentUser,out=[];if(!em&&!pw){msg.textContent='নতুন ইমেইল বা পাসওয়ার্ড দিন';return}msg.textContent='অপেক্ষা করুন…';
+try{if(pw){await u.updatePassword(pw);out.push('পাসওয়ার্ড বদলেছে ✓')}if(em){await u.verifyBeforeUpdateEmail(em);out.push('নতুন ইমেইলে পাঠানো লিংকে চাপ দিলে ইমেইল বদলাবে')}msg.textContent=out.join(' | ')}
+catch(e){const M={'auth/requires-recent-login':'লগআউট করে আবার লগইন করে চেষ্টা করুন','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন','auth/invalid-new-email':'সঠিক ইমেইল দিন','auth/email-already-in-use':'এই ইমেইল আগে থেকেই ব্যবহৃত'};msg.textContent=[...out,(M[e.code]||'বদলানো যায়নি')+' ('+e.code+')'].join(' | ')}},'green'),msg);f.append(d)}
 async function cust(k){const E=$('umsg');if(!auth){E.textContent='Firebase লোড হয়নি। GitHub লিংক থেকে Chrome-এ খুলুন';return}E.textContent='';
 try{const m=loginId($('ue').value),w=$('up').value;
 if(k=='google')await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());else if(k=='new')await auth.createUserWithEmailAndPassword(m,w);else await auth.signInWithEmailAndPassword(m,w);$('up').value=''}
@@ -235,10 +240,19 @@ let D;
 function panel(){D=JSON.parse(JSON.stringify(C));draw()}
 const field=(label,val,set,type='text')=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.type=type;i.value=val;i.oninput=()=>set(type=='number'?+i.value:i.value.trim());l.append(i);return l};
 const btn=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className='btn '+c;b.style.margin='4px 0';b.onclick=f;return b};
+const OWNER='xh9GtLr6HzRAL4AMSDQVDTdPEDj1';
+function adminBox(f){const d=document.createElement('details'),m=document.createElement('summary'),out=document.createElement('p');m.textContent='➕ নতুন অ্যাডমিন যোগ করুন';m.style.padding='8px 0';out.style.cssText='font-weight:700;margin:6px 0';d.append(m);f.append(d);
+const V={},add=(l,k,t='text')=>d.append(field(l,'',v=>V[k]=v,t));
+const run=async(fn,ok)=>{out.textContent='অপেক্ষা করুন…';try{await fn();out.textContent=ok}catch(e){const M={'auth/requires-recent-login':'আগে ফিরে গিয়ে আবার লগইন করুন','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন','auth/email-already-in-use':'এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে, অন্য ইমেইল দিন','auth/invalid-email':'সঠিক ইমেইল দিন'};out.textContent=M[e.code]||'হয়নি ('+(e.code||e.message)+')'}};
+if(auth.currentUser&&auth.currentUser.uid===OWNER){add('নতুন অ্যাডমিনের ইমেইল','ne','email');add('নতুন অ্যাডমিনের পাসওয়ার্ড','np','password');
+const list=document.createElement('div');
+const show=async()=>{const x=(await db.ref('admins').once('value')).val()||{};list.textContent='';Object.entries(x).forEach(([u,e])=>list.append(btn(`${e} — বাদ দিন ✕`,()=>run(async()=>{await db.ref('admins/'+u).remove();await show()},'বাদ দেওয়া হয়েছে ✓'))))};
+d.append(btn('+ অ্যাডমিন যোগ করুন',()=>run(async()=>{const a=firebase.apps.find(x=>x.name=='second')||firebase.initializeApp(firebaseConfig,'second'),x=a.auth();await x.setPersistence('none');const c=await x.createUserWithEmailAndPassword(V.ne||'',V.np||'');await db.ref('admins/'+c.user.uid).set(V.ne);await x.signOut();await show()},'নতুন অ্যাডমিন যোগ হয়েছে ✓'),'green'),list);show().catch(()=>{})}
+d.append(out)}
 function draw(openAt){const f=$('af');f.innerHTML='<div class="abar"><button>← ফিরুন</button><b>অ্যাডমিন প্যানেল</b><button class="green">সেভ করুন</button></div><p id="amsg" role="status"></p>';
 const [back,sv]=f.querySelectorAll('.abar button');back.onclick=()=>{auth.signOut();close_()};sv.onclick=save;
 const head=t=>{const h=document.createElement('h4');h.textContent=t;f.append(h)};
-f.append(btn('👥 কাস্টমার তালিকা ও রেটিং',customers,'black'));head('দোকানের তথ্য');
+f.append(btn('👥 কাস্টমার তালিকা ও রেটিং',customers,'black'));accBox(f);if(auth.currentUser&&auth.currentUser.uid===OWNER)adminBox(f);head('দোকানের তথ্য');
 [['কল নম্বর','phone'],['WhatsApp নম্বর (88 সহ)','wa'],['ডেলিভারি চার্জ: ঢাকার ভিতরে','in','number'],['ডেলিভারি চার্জ: ঢাকার বাইরে','out','number'],['ফেব্রিকের তথ্য','fabric']].forEach(([l,k,t])=>f.append(field(l,D[k],v=>D[k]=v,t)));
 head(`পণ্য (${D.p.length}টি)`);
 D.p.forEach((p,i)=>{const d=document.createElement('details'),m=document.createElement('summary');m.textContent=`${i+1}. ${p[0]} — ৳${p[1]}`;m.style.padding='8px 0';d.open=i===openAt;
