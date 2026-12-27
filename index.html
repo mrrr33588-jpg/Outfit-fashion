@@ -67,7 +67,7 @@ h1{font-size:22px;font-weight:500;line-height:1.35}
 </style>
 <div class="tabs"><button class="on" onclick="tab(0,this)">বিবরণ</button><button onclick="tab(1,this)">ডেলিভারি</button><button onclick="tab(2,this)">রিভিউ</button></div>
 <div class="tab on"><p>প্রতিদিন পরার জন্য আরামদায়ক, হালকা ও সহজে ধোয়া যায় এমন টি-শার্ট।</p><ul><li>ফেব্রিক: পলিয়েস্টার (সিনথেটিক), ১৮০+ GSM (নমুনা তথ্য)</li><li>M: বুক ৩৮", লম্বা ২৭"</li><li>L: বুক ৪০", লম্বা ২৮"</li><li>XL: বুক ৪২", লম্বা ২৯"</li><li>XXL: বুক ৪৪", লম্বা ৩০"</li></ul></div>
-<div class="tab">অগ্রিম টাকা লাগবে না, পণ্য হাতে পেয়ে মূল্য দিন। পছন্দ না হলে শুধু ডেলিভারি চার্জ দিয়ে ফেরত দিতে পারবেন।</div>
+<div class="tab">অগ্রিম টাকা লাগবে না, পণ্য হাতে পেয়ে মূল্য দিন। পছন্দ না হলে শুধু ডেলিভারি চার্জ দিয়ে ফেরত দিতে পারবেন।<h3 style="margin:14px 0 6px">আমার অর্ডার</h3><div id="track">এখনো কোনো অর্ডার নেই।</div></div>
 <div class="tab">এখনো কোনো রিভিউ নেই।</div>
 
 <style>
@@ -189,13 +189,16 @@ let uid=0;
 const $=i=>document.getElementById(i);
 let size='',n=1,items=[];
 try{items=JSON.parse(localStorage.getItem('of-cart'))||[]}catch(e){}
-['M','L','XL','XXL'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{size=s;[...$('sizes').children].forEach(x=>x.classList.toggle('on',x==b))};$('sizes').append(b)});
+const DS='M, L, XL, XXL',DD=['প্রতিদিন পরার জন্য আরামদায়ক, হালকা ও সহজে ধোয়া যায় এমন টি-শার্ট।','M: বুক ৩৮", লম্বা ২৭"','L: বুক ৪০", লম্বা ২৮"','XL: বুক ৪২", লম্বা ২৯"','XXL: বুক ৪৪", লম্বা ৩০"'].join('\n');
+const sizeList=()=>String(C.sizes||DS).split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean);
+function drawSizes(){const L=sizeList();if(!L.includes(size))size='';$('sizes').textContent='';$('sizes').style.flexWrap='wrap';L.forEach(z=>{const b=document.createElement('button');b.textContent=z;b.classList.toggle('on',z==size);b.onclick=()=>{size=z;[...$('sizes').children].forEach(x=>x.classList.toggle('on',x==b))};$('sizes').append(b)})}
+function drawDesc(){const t=document.querySelector('.tab'),lines=String(C.desc||DD).split('\n').map(x=>x.trim()).filter(Boolean),p=document.createElement('p'),u=document.createElement('ul');p.textContent=lines.shift()||'';(C.fabric?['ফেব্রিক: '+C.fabric,...lines]:lines).forEach(x=>{const li=document.createElement('li');li.textContent=x;u.append(li)});t.replaceChildren(p,u)}
 function qty(d){n=Math.max(1,n+d);$('q').textContent=n}
 function open_(i){close_();$(i).classList.add('on');if(i=='cart')cart_()}
 function close_(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'))}
 function say(t,b){$('icall').hidden=true;$('icall').style.display='none';$('it').textContent=t;$('ib').textContent=b;open_('info')}
-function add(i){if(!size){say('সাইজ বাছাই করুন','উপরে M, L, XL বা XXL বাছাই করুন।');return false}const o=items.find(x=>x.i==i&&x.size==size);o?o.n+=n:items.push({i,size,n});cart_();say('কার্টে যোগ হয়েছে ✓',`${P[i][0]} (${size}) × ${n}`);return true}
-function card(i){const go=()=>{items.find(x=>x.i==i&&x.size==size)?.n||items.push({i,size,n:1});open_('cart')};if(size)return go();say('সাইজ বাছাই করুন','');['M','L','XL','XXL'].forEach(z=>{const b=document.createElement('button');b.textContent=z;b.style.cssText='min-width:56px;padding:8px;margin:4px';b.onclick=()=>{[...$('sizes').children].find(x=>x.textContent==z).click();go()};$('ib').append(b)})}
+function add(i){if(!size){say('সাইজ বাছাই করুন','উপরে আপনার সাইজ বাছাই করুন।');return false}const o=items.find(x=>x.i==i&&x.size==size);o?o.n+=n:items.push({i,size,n});cart_();say('কার্টে যোগ হয়েছে ✓',`${P[i][0]} (${size}) × ${n}`);return true}
+function card(i){const go=()=>{items.find(x=>x.i==i&&x.size==size)?.n||items.push({i,size,n:1});open_('cart')};if(size)return go();say('সাইজ বাছাই করুন','');sizeList().forEach(z=>{const b=document.createElement('button');b.textContent=z;b.style.cssText='min-width:56px;padding:8px;margin:4px';b.onclick=()=>{[...$('sizes').children].find(x=>x.textContent==z).click();go()};$('ib').append(b)})}
 function grid(f='',sl){$('grid').innerHTML=P.map((p,i)=>p[5]&&p[0].includes(f.trim())&&(sl===undefined||!!p[4]==sl)?`<div class="card"><span class="off">${Math.round(100-p[1]/p[2]*100)}%</span><div class="pics">${`<img src="${p[5]}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover">`}</div><p>${esc(p[0])}</p><div>৳${p[1]} <s>৳${p[2]}</s></div><button class="btn black" onclick="card(${i})">অর্ডার করুন</button></div>`:'').join('')||'<p>কোনো পণ্য পাওয়া যায়নি বা লোড হচ্ছে…</p>'}
 function cart_(){items=items.filter(x=>P[x.i]);try{localStorage.setItem('of-cart',JSON.stringify(items))}catch(e){}
 $('count').textContent=items.reduce((s,x)=>s+x.n,0);$('lines').innerHTML='';$('ready').innerHTML='';
@@ -204,8 +207,22 @@ if(!items.length)$('lines').textContent='কার্ট খালি।';$('ord
 $('total').textContent='সর্বমোট: ৳'+total()}
 const total=()=>items.reduce((s,x)=>s+P[x.i][1]*x.n,0)+ +$('area').value;
 $('p').oninput=e=>e.target.value=e.target.value.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s-]/g,'');
-$('send').onclick=()=>{if(![...$('order').querySelectorAll('input,textarea')].every(x=>x.reportValidity()))return;remember($('p').value,$('n').value);const msg=`নতুন অর্ডার - outfit-fasition\n${items.map(x=>`${P[x.i][0]} (${x.size}) x${x.n}`).join('\n')}\nমোট: ৳${total()} (ডেলিভারিসহ)\nনাম: ${$('n').value}\nমোবাইল: ${$('p').value}\nঠিকানা: ${$('a').value}`;
+$('send').onclick=()=>{if(![...$('order').querySelectorAll('input,textarea')].every(x=>x.reportValidity()))return;remember($('p').value,$('n').value);saveOrder();const msg=`নতুন অর্ডার - outfit-fasition\n${items.map(x=>`${P[x.i][0]} (${x.size}) x${x.n}`).join('\n')}\nমোট: ৳${total()} (ডেলিভারিসহ)\nনাম: ${$('n').value}\nমোবাইল: ${$('p').value}\nঠিকানা: ${$('a').value}`;
 const a=document.createElement('a');a.className='btn black';a.style.display='block';a.target='_blank';a.rel='noopener';a.href=`https://wa.me/${C.wa}?text=${encodeURIComponent(msg)}`;a.textContent='WhatsApp খুলে মেসেজটি Send করুন →';$('ready').replaceChildren(a);a.scrollIntoView()};
+const ST=[['new','অর্ডার পাওয়া গেছে'],['confirmed','কনফার্ম'],['processing','প্রসেসিং'],['delivery','ডেলিভারি'],['done','কমপ্লিটেড'],['return','রিটার্ন']];
+const myIds=()=>{try{return JSON.parse(localStorage.getItem('of-orders'))||[]}catch(e){return []}};
+function saveOrder(){if(!db||!items.length)return;const data={name:$('n').value.slice(0,80),phone:$('p').value,address:$('a').value.slice(0,300),items:items.map(x=>`${P[x.i][0]} (${x.size}) x${x.n}`).join(', ').slice(0,900),total:total(),at:Date.now(),status:'new'};
+const sig=data.phone+data.items+data.total;if(sig===saveOrder.last)return;saveOrder.last=sig;const ref=db.ref('orders').push();
+ref.set(data).then(()=>{try{localStorage.setItem('of-orders',JSON.stringify([ref.key,...myIds()].slice(0,10)))}catch(e){}watch(ref.key)}).catch(()=>{saveOrder.last=''})}
+function watch(id){if(!db)return;db.ref('orders/'+id).on('value',v=>{const o=v.val();let box=document.getElementById('o'+id);if(!o){if(box)box.remove();return}
+if(!box){if(!$('track').querySelector('.box'))$('track').textContent='';box=document.createElement('div');box.id='o'+id;box.className='box';$('track').prepend(box)}
+box.textContent='';const t=document.createElement('p');t.textContent=`${o.items} — ৳${o.total}`;box.append(t);
+const now=ST.findIndex(x=>x[0]==o.status);ST.forEach(([k,n],i)=>{if(k=='return'&&o.status!='return')return;const c=document.createElement('span'),on=o.status=='return'?k=='return':i<=now;c.textContent=(on?'✓ ':'')+n;c.style.cssText=`display:inline-block;margin:4px 4px 0 0;padding:3px 10px;border-radius:20px;font-size:13px;border:1px solid var(--bd);${on?'background:'+(k=='return'?'var(--r)':'var(--g)')+';color:#fff':''}`;box.append(c)})},()=>{})}
+function ordersBox(f){const d=document.createElement('details'),m=document.createElement('summary'),box=document.createElement('div');m.textContent='📦 অর্ডার ও স্ট্যাটাস';m.style.padding='8px 0';d.append(m,box);f.append(d);
+d.ontoggle=async()=>{if(!d.open)return;box.textContent='লোড হচ্ছে…';try{const list=Object.entries((await db.ref('orders').once('value')).val()||{}).sort((a,b)=>b[1].at-a[1].at);box.textContent=list.length?'':'এখনো কোনো অর্ডার নেই';
+list.forEach(([id,o])=>{const row=document.createElement('div');row.className='box';const t=document.createElement('p');t.style.whiteSpace='pre-line';t.textContent=`${o.name} • ${o.phone}\n${o.address}\n${o.items}\nমোট ৳${o.total} • ${new Date(o.at).toLocaleString('bn-BD')}`;row.append(t);
+const bs=ST.map(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.style.cssText='padding:5px 10px;margin:4px 4px 0 0';const paint=()=>{b.style.background=o.status==k?'var(--g)':'';b.style.color=o.status==k?'#fff':''};paint();
+b.onclick=async()=>{try{await db.ref('orders/'+id+'/status').set(k);o.status=k;bs.forEach(x=>x())}catch(e){say2('স্ট্যাটাস বদলায়নি: Rules আপডেট করুন')}};row.append(b);return paint});box.append(row)})}catch(e){box.textContent='অর্ডার পড়া যাচ্ছে না। Firebase Rules আপডেট করুন।'}}}
 function tab(i,b){document.querySelectorAll('.tab').forEach((t,k)=>t.classList.toggle('on',k==i));[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x==b))}
 function toggleSearch(){const s=$('search');s.style.display=s.style.display=='block'?'none':'block';s.focus()}
 function cat(f){close_();grid('',f?f=='ফুল':undefined);$('grid').scrollIntoView({behavior:'smooth'})}
@@ -230,7 +247,7 @@ $('hero').innerHTML=m[5]?`<img src="${m[5]}" alt="" style="width:100%;display:bl
 const fee=`ঢাকার ভিতরে ৳${C.in}, বাইরে ৳${C.out}`,li=document.querySelectorAll('.box li');
 li[3].textContent='🚚 ঢাকার ভিতরে ৳'+C.in;li[4].textContent='🚚 ঢাকার বাইরে ৳'+C.out;
 [['in','ভিতরে'],['out','বাইরে']].forEach(([k,t],i)=>{const o=$('area').options[i];o.value=C[k];o.textContent=`ঢাকার ${t} (৳${C[k]})`});
-document.querySelector('.tab li').textContent='ফেব্রিক: '+C.fabric;
+drawSizes();drawDesc();
 INFO.delivery[1]=fee+'।';$('finfo').textContent=`কল ও WhatsApp: ${C.phone}\nডেলিভারি: ${fee}`;INFO.about[1]=`outfit-fasition একটি অনলাইন পোশাকের দোকান। সারাদেশে ক্যাশ অন ডেলিভারি। যোগাযোগ: ${C.phone}`;INFO.contact[1]=C.phone;grid();cart_()}
 let umode='new';
 function setMode(m){umode=m;$('ugo').textContent=m=='new'?'অ্যাকাউন্ট খুলুন':'লগইন করুন';$('usw').textContent=m=='new'?'আগে অ্যাকাউন্ট খোলা আছে? লগইন করুন':'অ্যাকাউন্ট নেই? নতুন খুলুন';$('umsg').textContent=''}
@@ -275,8 +292,11 @@ d.append(out)}
 function draw(openAt){const f=$('af');f.innerHTML='<div class="abar"><button>← ফিরুন</button><b>অ্যাডমিন প্যানেল</b><button class="green">সেভ করুন</button></div><p id="amsg" role="status"></p>';
 const [back,sv]=f.querySelectorAll('.abar button');back.onclick=()=>{auth.signOut();close_()};sv.onclick=save;
 const head=t=>{const h=document.createElement('h4');h.textContent=t;f.append(h)};
-f.append(btn('👥 কাস্টমার তালিকা ও রেটিং',customers,'black'));accBox(f);if(auth.currentUser&&auth.currentUser.uid===OWNER)adminBox(f);head('দোকানের তথ্য');
+f.append(btn('👥 কাস্টমার তালিকা ও রেটিং',customers,'black'));accBox(f);if(auth.currentUser&&auth.currentUser.uid===OWNER)adminBox(f);ordersBox(f);head('দোকানের তথ্য');
 [['কল নম্বর','phone'],['WhatsApp নম্বর (88 সহ)','wa'],['ডেলিভারি চার্জ: ঢাকার ভিতরে','in','number'],['ডেলিভারি চার্জ: ঢাকার বাইরে','out','number'],['ফেব্রিকের তথ্য','fabric']].forEach(([l,k,t])=>f.append(field(l,D[k],v=>D[k]=v,t)));
+head('সাইজ ও বিবরণ');
+f.append(field('সাইজ (কমা দিয়ে লিখুন)',D.sizes||DS,v=>D.sizes=v));
+{const l=document.createElement('label'),t=document.createElement('textarea');l.textContent='বিবরণ (প্রথম লাইন বর্ণনা, পরের প্রতিটি লাইন একটি পয়েন্ট)';t.rows=8;t.value=D.desc||DD;t.style.cssText='width:100%;padding:10px;border:1px solid var(--bd,#ccc);border-radius:10px';t.oninput=()=>D.desc=t.value;l.append(t);f.append(l)}
 head(`পণ্য (${D.p.length}টি)`);
 D.p.forEach((p,i)=>{const d=document.createElement('details'),m=document.createElement('summary');m.textContent=`${i+1}. ${p[0]} — ৳${p[1]}`;m.style.padding='8px 0';d.open=i===openAt;
 const file=field('পণ্যের ছবি'+(p[5]?' (যোগ করা আছে)':''),'',()=>{},'file'),inp=file.querySelector('input');inp.accept='image/*';inp.oninput=null;
@@ -295,6 +315,7 @@ $('yr').textContent=new Date().getFullYear();
 if(db)db.ref('shop').on('value',x=>{const d=x.val();dbErr='';if(d&&d.p){C=d;try{localStorage.setItem('of-shop',JSON.stringify(d))}catch(e){}apply()}},e=>dbErr=e.code||e.message);
 function adminLink(){if(/[?&#\/]admin\/?($|[=&#])/i.test(location.search+location.hash))open_('login')}
 addEventListener('hashchange',adminLink);adminLink();
+myIds().slice().reverse().forEach(watch);
 </script>
 </body>
 </html>
