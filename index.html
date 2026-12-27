@@ -106,7 +106,7 @@ nav button{flex:1;border:0;padding:6px 0 8px;font-size:13px;line-height:1.3}nav 
 <div id="uin" hidden><p id="uname" style="margin:10px 0"></p><button class="btn black" onclick="auth.signOut()">লগআউট</button></div>
 <p id="umsg" style="color:var(--r)"></p><button class="btn" onclick="close_()">বন্ধ করুন</button></div></div>
 <div class="modal" id="crm"><div class="sheet"><button class="btn black" onclick="open_('admin')">← ফিরুন</button><h3 style="margin:10px 0">কাস্টমার ও রেটিং</h3><div id="clist"></div></div></div>
-<div class="modal" id="menu"><div class="sheet list"><h3>ক্যাটাগরি</h3><button onclick="cat('')">সব পণ্য</button><button onclick="cat('হাফ')">হাফ স্লিভ</button><button onclick="cat('ফুল')">ফুল স্লিভ</button><button onclick="open_('settings')">⚙️ সেটিংস</button><button onclick="close_()">বন্ধ করুন</button></div></div>
+<div class="modal" id="menu"><div class="sheet list"><h3>ক্যাটাগরি</h3><button onclick="cat('')">সব পণ্য</button><button onclick="cat('হাফ')">হাফ স্লিভ</button><button onclick="cat('ফুল')">ফুল স্লিভ</button><button onclick="close_()">বন্ধ করুন</button></div></div>
 <div class="modal" id="settings"><div class="sheet list"><h3>সেটিংস</h3><button onclick="open_('login')">🔒 অ্যাডমিন প্যানেল</button><button onclick="close_()">বন্ধ করুন</button></div></div>
 <div class="modal" id="login"><div class="sheet"><h3>অ্যাডমিন লগইন</h3><div><input id="em" type="email" placeholder="অ্যাডমিন ইমেইল"><input id="pw" type="password" required placeholder="পাসওয়ার্ড" onkeydown="if(event.key=='Enter')login()"><p id="err" style="color:var(--r)"></p><button type="button" class="btn green" onclick="login()">প্রবেশ করুন</button><button type="button" class="btn black" style="margin-top:8px" onclick="googleLogin()">Google দিয়ে লগইন</button></div><button class="btn" onclick="close_()">বন্ধ করুন</button></div></div>
 <div class="modal" id="admin"><div class="sheet" id="af"></div></div>
@@ -303,6 +303,8 @@ catch(e){say2(e.code=='timeout'?'ডাটাবেসে পৌঁছানো 
 apply();
 $('yr').textContent=new Date().getFullYear();
 if(db)db.ref('shop').on('value',x=>{const d=x.val();dbErr='';if(d&&d.p){C=d;apply()}},e=>dbErr=e.code||e.message);
+function adminLink(){if(/[?&#\/]admin\/?($|[=&#])/i.test(location.search+location.hash))open_('login')}
+addEventListener('hashchange',adminLink);adminLink();
 </script>
 </body>
 </html>
