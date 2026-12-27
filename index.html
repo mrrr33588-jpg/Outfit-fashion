@@ -273,7 +273,7 @@ let D;
 function panel(){D=JSON.parse(JSON.stringify(C));draw()}
 const field=(label,val,set,type='text')=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.type=type;i.value=val;i.oninput=()=>set(type=='number'?+i.value:i.value.trim());l.append(i);return l};
 const btn=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className='btn '+c;b.style.margin='4px 0';b.onclick=f;return b};
-const OWNER='xh9GtLr6HzRAL4AMSDQVDTdPEDj1';
+const OWNER='vxd2d3BdotPixJ6dOOELQtRtGL62';
 function adminBox(f){const d=document.createElement('details'),m=document.createElement('summary'),out=document.createElement('p');m.textContent='➕ নতুন অ্যাডমিন যোগ করুন';m.style.padding='8px 0';out.style.cssText='font-weight:700;margin:6px 0';d.append(m);f.append(d);
 const V={},add=(l,k,t='text')=>d.append(field(l,'',v=>V[k]=v,t));
 const run=async(fn,ok)=>{out.textContent='অপেক্ষা করুন…';try{await fn();out.textContent=ok}catch(e){const M={'auth/requires-recent-login':'আগে ফিরে গিয়ে আবার লগইন করুন','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন','auth/email-already-in-use':'এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে, অন্য ইমেইল দিন','auth/invalid-email':'সঠিক ইমেইল দিন'};out.textContent=M[e.code]||'হয়নি ('+(e.code||e.message)+')'}};
