@@ -53,8 +53,8 @@ h1{font-size:22px;font-weight:500;line-height:1.35}
 <div class="price">৳790<s>৳1200</s></div>
 <p>সাইজ বাছাই করুন:</p>
 <div class="sizes" id="sizes"></div>
-<div class="row"><div class="qty"><button onclick="qty(-1)">−</button><span id="q">1</span><button onclick="qty(1)">+</button></div><button class="btn green" onclick="add(0)">কার্টে যোগ করুন</button><button id="wish" style="padding:0 14px;font-size:22px" onclick="this.textContent=this.textContent=='♡'?'❤️':'♡'">♡</button></div>
-<button class="btn black" onclick="add(0)&&open_('cart')">অর্ডার করুন ✓</button>
+<div class="row"><div class="qty"><button onclick="qty(-1)">−</button><span id="q">1</span><button onclick="qty(1)">+</button></div><button class="btn green" onclick="add(F)">কার্টে যোগ করুন</button><button id="wish" style="padding:0 14px;font-size:22px" onclick="this.textContent=this.textContent=='♡'?'❤️':'♡'">♡</button></div>
+<button class="btn black" onclick="add(F)&&open_('cart')">অর্ডার করুন ✓</button>
 <div class="contact"><a id="call">📞 কল করুন<br><b></b></a><a id="wa" target="_blank" rel="noopener">💬 মেসেজ করুন<br><b></b></a></div>
 <div class="box"><ul><li>✓ সারাদেশে হোম ডেলিভারি</li><li>👍 মানসম্মত পণ্য</li><li>🤝 ক্যাশ অন ডেলিভারি</li><li>🚚 ঢাকার ভিতরে ৳70</li><li>🚚 ঢাকার বাইরে ৳130</li></ul></div>
 <div class="box">পণ্য নিয়ে প্রশ্ন আছে? কল করুন<br>📞 <b class="ph"></b></div>
@@ -176,28 +176,16 @@ footer{background:linear-gradient(180deg,#14171d,#0b0d11)}
 .btn{transition:transform .1s,filter .2s}.btn:hover{filter:brightness(1.07)}
 #tg{position:fixed;right:12px;bottom:84px;z-index:7;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);box-shadow:var(--sh);font-size:20px;display:flex;align-items:center;justify-content:center;padding:0}
 </style>
-<script id="cfg" type="application/json">{"v":0,"pass":"","phone":"01311949268","wa":"8801311949268","in":70,"out":130,"fabric":"পলিয়েস্টার (সিনথেটিক), ১৮০+ GSM (নমুনা তথ্য)","p":[
-["৩ পিস হাফ স্লিভ ওয়েভ কম্বো",790,1200,["check","wave","crack"],0],
-["৩ পিস হাফ স্লিভ স্ট্রাইপ কম্বো",790,1200,["stripe","stripe2","stripe"],0],
-["৩ পিস হাফ স্লিভ চেক কম্বো",750,1200,["check","check2","check"],0],
-["৩ পিস ফুল স্লিভ স্পোর্টস কম্বো",990,1500,["wave","stripe2","wave"],1],
-["৪ পিস ফুল স্লিভ কম্বো",1050,1400,["crack","stripe","check2"],1],
-["৬ পিস হাফ স্লিভ মিস্ট্রি বক্স",790,1200,["stripe2","wave","crack"],0]]}</script>
+<script id="cfg" type="application/json">{"v":0,"pass":"","phone":"01311949268","wa":"8801311949268","in":70,"out":130,"fabric":"পলিয়েস্টার (সিনথেটিক), ১৮০+ GSM (নমুনা তথ্য)","p":[]}</script>
 <script>
 const hash=t=>String([...t].reduce((h,c)=>(h*33^c.codePointAt(0))>>>0,5381));
 let C=JSON.parse(document.getElementById('cfg').textContent);
 const firebaseConfig={apiKey:"AIzaSyB2rg-0va1zHeTPuYwliWEbcFV8isktNvM",authDomain:"outfit-fashion.firebaseapp.com",databaseURL:"https://outfit-fashion-default-rtdb.firebaseio.com",projectId:"outfit-fashion",storageBucket:"outfit-fashion.firebasestorage.app",messagingSenderId:"23714043032",appId:"1:23714043032:web:ec4281148df20801cf2ced"};
 let auth,db,dbErr='';
 if(window.firebase){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.database()}
+try{const k=JSON.parse(localStorage.getItem('of-shop'));if(k&&k.p)C=k}catch(e){}
 let P=C.p;
 let uid=0;
-function shirt(t,full){const id='c'+uid++,sl=full?'M55 30 10 190l26 8 34-90v102h80V108l34 90 26-8-45-160-35-14Q110 40 90 16Z':'M55 30 12 70l22 36 30-18v122h92V88l30 18 22-36-43-40-28-14Q110 38 83 16Z';
-const c=t.endsWith('2')?'#b3202c':t=='wave'?'#3b8fd4':'#4b5a32';
-let art='';if(t.startsWith('check'))for(let x=0;x<14;x++)for(let y=0;y<10;y++)(x+y)%2&&(art+=`<path fill="${c}" d="M${x*16} ${100+y*14}h16v14h-16z"/>`);
-if(t.startsWith('stripe'))for(let y=110;y<220;y+=24)art+=`<path fill="${c}" d="M0 ${y}h220v11H0z"/>`;
-if(t=='crack')for(let x=-100;x<220;x+=22)art+=`<path stroke="#999" fill="none" d="M${x} 90l40 45-8 30 40 55M${x+90} 90l-35 60 12 25-40 45"/>`;
-if(t=='wave')art=`<path fill="${c}" d="M0 140q35-50 70-5t75-10 75 0v35q-45-30-80 5t-80 0T0 170Z"/><path fill="#1d5f9e" d="M0 175q50-35 90 0t130-10v60H0Z"/>`;
-return `<svg viewBox="0 0 220 220" role="img" aria-label="টি-শার্ট"><clipPath id="${id}"><path d="${sl}"/></clipPath><g clip-path="url(#${id})"><path fill="#151515" d="M0 0h220v220H0z"/><path fill="#f4f4f2" d="M0 112q50-40 100-5t120-20v140H0Z"/>${art}</g></svg>`}
 const $=i=>document.getElementById(i);
 let size='',n=1,items=[];
 try{items=JSON.parse(localStorage.getItem('of-cart'))||[]}catch(e){}
@@ -208,7 +196,7 @@ function close_(){document.querySelectorAll('.modal').forEach(m=>m.classList.rem
 function say(t,b){$('icall').hidden=true;$('icall').style.display='none';$('it').textContent=t;$('ib').textContent=b;open_('info')}
 function add(i){if(!size){say('সাইজ বাছাই করুন','উপরে M, L, XL বা XXL বাছাই করুন।');return false}const o=items.find(x=>x.i==i&&x.size==size);o?o.n+=n:items.push({i,size,n});cart_();say('কার্টে যোগ হয়েছে ✓',`${P[i][0]} (${size}) × ${n}`);return true}
 function card(i){const go=()=>{items.find(x=>x.i==i&&x.size==size)?.n||items.push({i,size,n:1});open_('cart')};if(size)return go();say('সাইজ বাছাই করুন','');['M','L','XL','XXL'].forEach(z=>{const b=document.createElement('button');b.textContent=z;b.style.cssText='min-width:56px;padding:8px;margin:4px';b.onclick=()=>{[...$('sizes').children].find(x=>x.textContent==z).click();go()};$('ib').append(b)})}
-function grid(f='',sl){$('grid').innerHTML=P.map((p,i)=>p[0].includes(f.trim())&&(sl===undefined||!!p[4]==sl)?`<div class="card"><span class="off">${Math.round(100-p[1]/p[2]*100)}%</span><div class="pics">${p[5]?`<img src="${p[5]}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover">`:p[3].map(t=>shirt(t,p[4])).join('')}</div><p>${esc(p[0])}</p><div>৳${p[1]} <s>৳${p[2]}</s></div><button class="btn black" onclick="card(${i})">অর্ডার করুন</button></div>`:'').join('')||'<p>কোনো পণ্য পাওয়া যায়নি।</p>'}
+function grid(f='',sl){$('grid').innerHTML=P.map((p,i)=>p[5]&&p[0].includes(f.trim())&&(sl===undefined||!!p[4]==sl)?`<div class="card"><span class="off">${Math.round(100-p[1]/p[2]*100)}%</span><div class="pics">${`<img src="${p[5]}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover">`}</div><p>${esc(p[0])}</p><div>৳${p[1]} <s>৳${p[2]}</s></div><button class="btn black" onclick="card(${i})">অর্ডার করুন</button></div>`:'').join('')||'<p>কোনো পণ্য পাওয়া যায়নি বা লোড হচ্ছে…</p>'}
 function cart_(){items=items.filter(x=>P[x.i]);try{localStorage.setItem('of-cart',JSON.stringify(items))}catch(e){}
 $('count').textContent=items.reduce((s,x)=>s+x.n,0);$('lines').innerHTML='';$('ready').innerHTML='';
 items.forEach((x,k)=>{const d=document.createElement('div');d.className='line';const s=document.createElement('span');s.textContent=`${P[x.i][0]} (${x.size}) × ${x.n} = ৳${P[x.i][1]*x.n}`;const b=document.createElement('button');b.textContent='✕';b.onclick=()=>{items.splice(k,1);cart_()};d.append(s,b);$('lines').append(d)});
@@ -229,14 +217,16 @@ function setT(t){document.documentElement.dataset.t=t;const b=document.getElemen
 function theme(){const t=document.documentElement.dataset.t=='dark'?'light':'dark';try{localStorage.setItem(TK,t)}catch(e){}setT(t)}
 (function(){let t='';try{t=localStorage.getItem(TK)}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';setT(t)})();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
-function apply(){P=C.p;const m=P[0];
+let F=-1;
+function apply(){P=C.p||[];F=P.findIndex(p=>p&&p[5]);const m=P[F]||['',0,0];
+document.querySelectorAll('.product,.tabs,.tab').forEach(x=>x.style.display=F<0?'none':'');
 $('call').href='tel:'+C.phone;$('wa').href='https://wa.me/'+C.wa;
 document.querySelector('#call b').textContent=C.phone;document.querySelectorAll('.ph').forEach(x=>x.textContent=C.phone);
 document.querySelector('#wa b').textContent=C.wa.replace(/^88/,'');
 document.querySelector('h1').textContent=m[0];
 document.querySelector('.price').innerHTML=`৳${m[1]}<s>৳${m[2]}</s>`;
-$('hero').style.display=m[5]?'block':'grid';
-$('hero').innerHTML=m[5]?`<img src="${m[5]}" alt="" style="width:100%;display:block">`:`<div>${shirt('check')}</div><div class="banner">${esc(m[0])}<br>মাত্র <b>৳${m[1]}</b></div><div>${shirt('wave')}</div><div>${shirt('crack')}</div>`;
+$('hero').style.display='block';
+$('hero').innerHTML=m[5]?`<img src="${m[5]}" alt="" style="width:100%;display:block">`:'';
 const fee=`ঢাকার ভিতরে ৳${C.in}, বাইরে ৳${C.out}`,li=document.querySelectorAll('.box li');
 li[3].textContent='🚚 ঢাকার ভিতরে ৳'+C.in;li[4].textContent='🚚 ঢাকার বাইরে ৳'+C.out;
 [['in','ভিতরে'],['out','বাইরে']].forEach(([k,t],i)=>{const o=$('area').options[i];o.value=C[k];o.textContent=`ঢাকার ${t} (৳${C[k]})`});
@@ -302,7 +292,7 @@ try{await Promise.race([db.ref('shop').set(data),new Promise((_,no)=>setTimeout(
 catch(e){say2(e.code=='timeout'?'ডাটাবেসে পৌঁছানো যাচ্ছে না। Realtime Database তৈরি আছে কি না ও databaseURL মিলিয়ে দেখুন':`সেভ হয়নি (${e.code||e.message})। Rules-এ এই UID বসিয়ে Publish করুন: ${auth.currentUser.uid}`)}}
 apply();
 $('yr').textContent=new Date().getFullYear();
-if(db)db.ref('shop').on('value',x=>{const d=x.val();dbErr='';if(d&&d.p){C=d;apply()}},e=>dbErr=e.code||e.message);
+if(db)db.ref('shop').on('value',x=>{const d=x.val();dbErr='';if(d&&d.p){C=d;try{localStorage.setItem('of-shop',JSON.stringify(d))}catch(e){}apply()}},e=>dbErr=e.code||e.message);
 function adminLink(){if(/[?&#\/]admin\/?($|[=&#])/i.test(location.search+location.hash))open_('login')}
 addEventListener('hashchange',adminLink);adminLink();
 </script>
